@@ -1,0 +1,20 @@
+services:
+  mongodb:
+    image: mongo:6
+    restart: always
+    ports:
+      - "27018:27017"
+    volumes:
+      - ./datos_mongo:/data/db
+
+  python_app:
+    build: ./app
+    restart: always
+    ports:
+      - "5000:5000"
+    environment:
+      MONGO_HOST: mongodb
+      MONGO_PORT: 27017
+    command: python dashboard.py
+    depends_on:
+      - mongodb
